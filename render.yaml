@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: master-docent
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: LINQ_FROM
+        value: "+15550100000"
+      - key: LINQ_API_KEY
+        sync: false
+      - key: LINQ_WEBHOOK_SECRET
+        sync: false

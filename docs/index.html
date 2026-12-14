@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master Docent — a museum master guide, one text away</title>
+<meta name="description" content="Text an exhibit, hear its story. A bilingual SMS museum guide built for Merry Shipmas (Linq track).">
+<style>
+  :root{--ink:#221a12;--paper:#faf5ec;--accent:#9a3b26;--gold:#c19a3d;--muted:#6f6252}
+  *{box-sizing:border-box} body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--paper);color:var(--ink);line-height:1.65}
+  .wrap{max-width:760px;margin:0 auto;padding:56px 22px 72px}
+  .kicker{letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--accent);font-family:system-ui,sans-serif}
+  h1{font-size:clamp(34px,6vw,54px);line-height:1.12;margin:14px 0 10px}
+  .tagline{font-size:20px;color:var(--muted);margin:0 0 34px}
+  .rule{height:3px;background:linear-gradient(90deg,var(--accent),var(--gold));border:0;margin:34px 0}
+  h2{font-size:24px;margin:0 0 12px}
+  .chat{background:#fff;border:1px solid #e7dcc8;border-radius:18px;padding:20px 18px;box-shadow:0 10px 30px rgba(60,40,10,.08)}
+  .bubble{max-width:82%;padding:10px 14px;border-radius:16px;margin:10px 0;font-family:system-ui,sans-serif;font-size:15px}
+  .me{background:#2f6fed;color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+  .docent{background:#f1e9da;border-bottom-left-radius:4px}
+  .exhibits{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+  .exhibits li{border:1px solid #d9c9a8;border-radius:999px;padding:5px 13px;font-size:14px;background:#fffdf7}
+  .note{color:var(--muted);font-size:15px}
+  a{color:var(--accent)}
+  footer{margin-top:44px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">Merry Shipmas · Linq track</p>
+  <h1>Master Docent</h1>
+  <p class="tagline">Text an exhibit, hear its story. A master museum guide, one text away — no app to install, no QR code to scan, no audio guide to rent.</p>
+
+  <div class="chat" aria-label="Sample conversation">
+    <div class="bubble me">兵马俑</div>
+    <div class="bubble docent">好眼光，先看兵马俑。1974 年临潼的农民打井时一锄头下去，挖出了两千多年前的地下军团——秦始皇的陪葬坑。八千多个陶俑，个个真人大小，面孔、发式、鞋底纹路都不重样，工匠还在俑身上刻了自己的名字，像签了军令状。记住一个细节：俑刚出土时是彩色的，紫色裤子、粉色脸，接触空气几分钟就氧化褪色了——所以我们今天看到的“灰”，其实是褪了色的盛装。想听一号坑的布阵讲究，还是铜车马？回我关键词就行。</div>
+    <div class="bubble me">Tell me about the abacus</div>
+    <div class="bubble docent">The abacus — China's hand-cranked computer. Each upper bead counts five, each lower bead one, worked by rhymed mnemonics that old accountants rattled off faster than a calculator. Remarkably, some calculations for China's first atomic bomb in 1964 were cross-checked on abacuses. In 2013, Chinese abacus calculation (zhusuan) joined UNESCO's Intangible Cultural Heritage list.</div>
+  </div>
+  <p class="note">Sample replies from the built-in knowledge base. Judges: the live sandbox number is saved in the Merry Shipmas app — text it an exhibit name in Chinese or English.</p>
+
+  <hr class="rule">
+  <h2>Why</h2>
+  <p>I'm a tourism management student writing my thesis on a question that won't leave me alone: what happens to human museum guides when AI arrives? The best docents carry decades of stories, judgment and warmth — but they can't be everywhere, they get tired, and one day they retire. My thesis imagines a “Master AI Spokesperson”: an AI trained on a master's knowledge and narration craft, so the guide's voice can keep guiding. Master Docent is that idea, shipped small.</p>
+  <p><em>Even when the master is away, the story never stops.</em></p>
+
+  <hr class="rule">
+  <h2>Ten exhibits, two languages</h2>
+  <ul class="exhibits">
+    <li>兵马俑 Terracotta Army</li><li>陕西历史博物馆 Shaanxi History Museum</li>
+    <li>西安城墙 Xi'an City Wall</li><li>大雁塔 Giant Wild Goose Pagoda</li>
+    <li>算盘 Abacus</li><li>铜车马 Bronze Chariots</li>
+    <li>钟楼鼓楼 Bell &amp; Drum Towers</li><li>大唐芙蓉园 Tang Paradise</li>
+    <li>陕西面食 Shaanxi Noodles</li><li>丝绸之路 Silk Road</li>
+  </ul>
+
+  <hr class="rule">
+  <h2>How it works</h2>
+  <p>A zero-dependency Node.js service on Linq's messaging API, with a hand-written bilingual knowledge base and an optional LLM layer grounded in those entries. Every reply ends by inviting the next question — because a good guide never just lectures; a good guide walks with you.</p>
+  <p>Source: <a href="https://github.com/longsan888/master-docent">github.com/longsan888/master-docent</a></p>
+
+  <footer>Built by Guo Kailong (郭凯龙), tourism management undergraduate, Bohai University. Concept film: “Even When the Master Is Away, the Story Never Stops.”</footer>
+</div>
+</body>
+</html>
