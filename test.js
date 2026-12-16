@@ -77,6 +77,17 @@ server.listen(0, async () => {
   r = await post({ ...ev2026, event_id: 'test-7', data: { ...ev2026.data, parts: [{ type: 'text', value: '故宫怎么样' }] } });
   check('unknown fallback', (r.json.reply || '').includes('菜单') || (r.json.reply || '').includes('展厅'));
 
+  // 10. invited follow-ups must not dead-end in the fallback
+  const { ruleReply } = require('./knowledge');
+  for (const [q, needle] of [
+    ['一号坑', '一号坑'], ['玛瑙杯', '玛瑙杯'], ['壁画', '壁画'],
+    ['瓮城', '瓮城'], ['排水系统', '排水'],
+    ['agate cup', 'agate'], ['murals', 'mural'],
+    ['battle formation', 'Pit 1'], ['barbican', 'barbican'], ['drainage', 'drainage'],
+  ]) {
+    check(`follow-up ${q}`, ruleReply(q).toLowerCase().includes(needle.toLowerCase()));
+  }
+
   console.log(`\n${pass} passed, ${fail} failed`);
   server.close();
   process.exit(fail ? 1 : 0);

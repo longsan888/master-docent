@@ -84,6 +84,41 @@ const ENTRIES = [
   },
 ];
 
+// Follow-ups the main stories explicitly invite ("回我玛瑙杯或壁画" etc.).
+// Searched before ENTRIES so a specific follow-up beats its parent exhibit.
+const FOLLOWUPS = [
+  {
+    id: 'pit-1-formation',
+    keywords: ['一号坑', '布阵', 'pit 1', 'battle formation', 'formation'],
+    zh: '一号坑是三个坑里最大的，东西约 230 米、南北约 62 米，估计埋着六千多个陶俑和陶马。布阵完全按真实军阵：最前面三排是先锋，弓弩手轻装上阵；中间是主力，步兵、战车相间；两侧和队尾有侧卫、后卫压阵。您站在坑边往东看，俑全部面朝东方——秦国当年就是从西向东统一六国的，军阵的方向本身就是一句宣言。坑顶原本有木梁棚盖，火烧之后塌了，所以今天看到的俑很多是碎片拼回去的，修复师拼一件要几个月。',
+    en: "Pit 1 is the largest of the three — about 230 meters long and 62 meters wide, holding an estimated 6,000-plus warriors and horses. The layout is a real battle formation: three rows of lightly armed archers as the vanguard, the main body of infantry and chariots in the middle, and flank and rear guards closing the ranks. Stand at the edge and notice every figure faces east — Qin conquered the other six states marching eastward, so the formation itself is a declaration. The pit was once roofed with timber; fire brought it down, which is why so many figures you see are fragments reassembled over months of restoration work.",
+  },
+  {
+    id: 'agate-cup',
+    keywords: ['玛瑙杯', 'agate cup'],
+    zh: '镶金兽首玛瑙杯，唐代的，1970 年在西安何家村窖藏出土。杯身是一整块玛瑙，红、白、褐的天然纹理顺着兽头走，工匠没跟石头较劲，而是"顺着石头的意思"雕——兽头嘴里还衔着一只小金杯，杯口镶金。这件东西为什么重要？它的造型带着明显的中亚、波斯风格，说明一千多年前的长安工匠，早就把外来样式和本土手艺揉在一起了。它是禁止出境展览的国宝级文物，想看真品只能来陕历博。',
+    en: "The agate cup with a gold-mounted beast head is Tang dynasty, unearthed in 1970 from the Hejiacun hoard in Xi'an. The body is a single piece of agate whose red, white and brown veining flows with the beast's head — the carver worked with the stone, not against it, and the beast holds a small gold cup in its mouth. Why it matters: its shape carries clear Central Asian and Persian influence, proof that Tang Chang'an craftsmen were already fusing foreign forms with local technique over a thousand years ago. It is a national treasure banned from exhibition abroad, so the Shaanxi History Museum is the only place to see the original.",
+  },
+  {
+    id: 'tang-murals',
+    keywords: ['壁画', 'murals', 'mural'],
+    zh: '陕历博的唐代壁画珍品馆，藏的是从唐代贵族墓里整幅揭取下来的墓室壁画——打马球、狩猎、迎宾、宫女，画的全是盛唐人的日常生活。最有名的是章怀太子墓的《马球图》和《客使图》：前者二十多匹马狂奔击球，动感十足；后者画了外国使节朝见的场面，衣纹线条被称作"吴带当风"。这些壁画怕光怕潮，展厅常年恒温恒湿、灯光压得很暗，所以看着有点暗——那是在保护它们。',
+    en: "The Tang mural gallery at the Shaanxi History Museum holds tomb murals lifted whole from Tang aristocratic tombs — polo matches, hunts, welcoming ceremonies and palace ladies, everyday life in the empire's golden age. The most famous are the Polo Game and the Foreign Envoys from Prince Zhanghuai's tomb: over twenty horses at full gallop in one, visiting diplomats in the other, their drapery lines praised as 'robes flowing like wind'. The murals fear light and damp, so the gallery is kept dim and climate-controlled — the darkness is protection, not neglect.",
+  },
+  {
+    id: 'wengcheng',
+    keywords: ['瓮城', 'barbican'],
+    zh: '瓮城就是城门外加的那道半圆形小城，名字取"瓮中捉鳖"。打法是这样的：敌人攻破外门冲进来，发现面前还有一道内门，两侧城墙上弓箭手、滚木礌石一起招呼，进退都堵在瓮里。西安城墙的永宁门瓮城保存得很完整，您进门时走的那段"回"字形通道就是它。古代没有火器时，这就是城门最硬的一道保险。',
+    en: "The wengcheng, or barbican, is the semicircular enclosure outside a city gate — its name evokes catching a turtle in a jar. Attackers who broke through the outer gate found a second inner gate ahead and archers, rolling logs and stones raining from the walls on both sides, trapped in the jar. The barbican at Yongning Gate is beautifully preserved; that zigzag passage you walk through on entry is exactly it. Before firearms, this was a gate's hardest insurance policy.",
+  },
+  {
+    id: 'city-wall-drainage',
+    keywords: ['排水', 'drainage'],
+    zh: '城墙的排水是明代工程师的得意之作。墙顶不是平的，中间高、两边低，雨水顺着坡面流进排水槽，再从墙身上的排水孔排出，孔口还伸出石槽，把水甩离墙面，免得泡坏夯土。墙体本身是夯土芯、外包青砖，顶面铺砖防渗。六百多年了，这套系统还在工作——下雨天去看，排水孔真的在哗哗流水。',
+    en: "The wall's drainage is a Ming engineering pride. The top is not flat but crowned — higher in the middle, sloping to both sides — so rain runs into channels and out through drain holes in the wall face, each fitted with a stone spout that throws water clear of the rammed-earth core. The core itself is wrapped in blue brick and paved on top against seepage. Six centuries on, the system still works: visit on a rainy day and the spouts are genuinely pouring.",
+  },
+];
+
 const MENU_ZH = [
   '您好，我是大师讲解员。发我一个展品或景点名，我给您讲它的故事。',
   '可以问：兵马俑 / 陕西历史博物馆 / 西安城墙 / 大雁塔 / 算盘 / 铜车马 / 钟楼鼓楼 / 大唐芙蓉园 / 丝绸之路 / 陕西面食',
@@ -104,7 +139,7 @@ function findEntry(text) {
   const t = (text || '').toLowerCase();
   let best = null;
   let bestLen = 0;
-  for (const e of ENTRIES) {
+  for (const e of [...FOLLOWUPS, ...ENTRIES]) {
     for (const k of e.keywords) {
       if (t.includes(k.toLowerCase()) && k.length > bestLen) {
         best = e;
@@ -128,4 +163,4 @@ function ruleReply(text) {
     : "Good question — that piece isn't in my gallery yet. Ask me about: Terracotta Army, Shaanxi History Museum, City Wall, Wild Goose Pagoda, Abacus, Bronze Chariots, Bell Tower, Tang Paradise, Silk Road — or text 'menu' for the full list.";
 }
 
-module.exports = { ENTRIES, MENU_ZH, MENU_EN, detectLang, findEntry, ruleReply };
+module.exports = { ENTRIES, FOLLOWUPS, MENU_ZH, MENU_EN, detectLang, findEntry, ruleReply };
